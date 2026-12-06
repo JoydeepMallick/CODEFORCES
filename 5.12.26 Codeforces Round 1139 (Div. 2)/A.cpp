@@ -128,7 +128,17 @@ const ld PI = 3.141592653589793238462;
 /*_________________________________WRITE YOUR CODE FOR EACH TEST CASE BELOW____________________________________*/
 
 void test(){
-  
+  int n;
+  string s;
+  cin >> n;
+  cin >> s;
+  int ans = 0;
+  for(auto c: s){
+    if(c == s[0]) ans++;
+    else break;
+  }
+
+  cout << ans << endl;
 }
 
 int main(){
