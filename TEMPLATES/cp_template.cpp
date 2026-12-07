@@ -5,9 +5,12 @@
 */
 
 #include"bits/stdc++.h"
+
+#ifdef ONLINE_JUDGE
 #pragma GCC optimize("O3,unroll-loops")
-#pragma GCC target("bmi,bmi2,lzcnt,popcnt") 
-#pragma GCC target("avx2,bmi,bmi2,lzcnt,popcnt") //intel pentium processors released post 2020 support avx2, unfortunately my Pentium 2020M doesn't 
+#pragma GCC target("avx2,bmi,bmi2,lzcnt,popcnt")
+#endif
+
 using namespace std;
 
 /*_____________________________ MACRO DEFINATIONS ____________________________*/
@@ -24,13 +27,13 @@ using mll = map<ll, ll>;
 //pair macro
 using pll = pair<ll, ll>;
 //priority queue
-#define mxheap priority_queue<ll>
-#define mnheap priority_queue<ll,vector<ll>,greater<ll>>
+template<typename T> using max_heap = priority_queue<T>;
+template<typename T> using min_heap = priority_queue<T, vector<T>, greater<T>>;
 
 typedef char* ptr;
 
 //some useful functions as macro
-#define len(str) str.length();
+// #define len(str) str.length() --> use std:: size() works on arrays, vectors, strings
 #define all(a) a.begin(), a.end() 
 #define allrev(a) a.rbegin(), a.rend()
 #define endl "\n"
@@ -48,20 +51,22 @@ typedef char* ptr;
 #define LB(c, x) distance((c).begin(), lower_bound(all(c), (x)))
 #define UB(c, x) distance((c).begin(), upper_bound(all(c), (x)))
 #define UNIQUE(x) sort(all(x)), x.erase(unique(all(x)), x.end()), x.shrink_to_fit()
-#define UID(a,b) uniform_int_distribution<int>(a,b)(rng)
-//loop constructs shortened using macro defination
-#define fori(a, n) for (ull i = a; i < (ull)n; i++)
-#define forj(a, n) for (ull j = a; j < (ull)n; j++)
-#define fork(a, n) for (ull k = a; k < (ull)n; k++)
-//some alternatives but I lousily prefer the above, trying to shift...
-#define ffor(i,a,b) for(ll i=(a); i < (b); i++)
-#define rfor(i,a,b) for(ll i=(a); i > (b); i--)
+
+// Random number generator (64-bit Mersenne Twister)
+mt19937_64 rng(chrono::steady_clock::now().time_since_epoch().count());
+#define UID(a, b) uniform_int_distribution<ll>((a), (b))(rng)
+
+// Safe signed loop macros
+#define ffor(i, a, b) for (ll i = (a); i < (b); ++i)
+#define rfor(i, a, b) for (ll i = (a); i > (b); --i)
+
 #define yes cout<<"YES\n"
 #define no cout<<"NO\n"
 
 /*______________________ COMMON FUNCTION DEFINATIONS _________________________*/
 
-ull lcm(ull x, ull y){return x*y/std::__gcd(x,y);} // LCM OF TWO NUMBERS using inbuilt function __gcd(x,y)
+// use std::gcd(x,y) and std::lcm(x,y) -- feature from C++17
+// ull lcm(ull x, ull y){return x*y/std::__gcd(x,y);} // LCM OF TWO NUMBERS using inbuilt function __gcd(x,y)
 
 // This is a template function that takes in two arguments, a and b, and updates the value of a to be the minimum of the two. It returns true if a was updated, and false otherwise.
 template<class T> bool umin(T& a, T b){return a>b?(a=b,1):0;}
