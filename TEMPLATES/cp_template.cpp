@@ -122,10 +122,51 @@ void _do(T t, V... v) {__print(t); if (sizeof...(v)) cerr << ", "; _do(v...);}
 #endif
 
 /*_______________________ CONSTANTS FREQUENTLY USED ________________________*/
-const int mod=1e9+7;                //10^9+7
-const int inf=1e9;
-const ll INF=1e18;
+const ll mod = 1'000'000'007;             // 10^9+7 (or 998'244'353)
+const int inf = 1'000'000'000;            //1e9  
+const ll INF = 1'000'000'000'000'000'000; //1e18 
 const ld PI = 3.141592653589793238462;
+
+/*______________________ MODULAR ARITHMETIC & COMBINATORICS __________________*/
+
+ll mod_add(ll a, ll b, ll m = mod) { return ((a % m) + (b % m) + m) % m; }
+ll mod_sub(ll a, ll b, ll m = mod) { return ((a % m) - (b % m) + m) % m; }
+ll mod_mul(ll a, ll b, ll m = mod) { return ((a % m) * (b % m)) % m; }
+
+ll power(ll base, ll exp, ll m = mod) {
+    ll res = 1;
+    base %= m;
+    while (exp > 0) {
+        if (exp & 1) res = mod_mul(res, base, m);
+        base = mod_mul(base, base, m);
+        exp >>= 1;
+    }
+    return res;
+}
+
+ll modInv(ll n, ll m = mod) { return power(n, m - 2, m); }
+ll mod_div(ll a, ll b, ll m = mod) { return mod_mul(a, modInv(b, m), m); }
+
+// Lazy precomputation for nCr_mod (only runs if you actually call nCr_mod!)
+const int MAXN = 200'005;
+vll fact(MAXN), invFact(MAXN);
+bool fact_init = false;
+
+void init_fact() {
+    fact[0] = 1;
+    ffor(i, 1, MAXN) fact[i] = mod_mul(fact[i - 1], i);
+    invFact[MAXN - 1] = modInv(fact[MAXN - 1]);
+    rfor(i, MAXN - 2, -1) invFact[i] = mod_mul(invFact[i + 1], i + 1);
+    fact_init = true;
+}
+
+ll nCr_mod(ll n, ll r) {
+    if (r < 0 || r > n) return 0;
+    if (!fact_init) init_fact();
+    return mod_mul(fact[n], mod_mul(invFact[r], invFact[n - r]));
+}
+
+
 /*________ ADDITIONAL FUNCTION DEFINATIONS NEEDED FOR CURRENT CODE ________*/ 
 
 
